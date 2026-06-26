@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentazione Esame di Stato</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #3bd4ba;
+    --accent-light: #e8eefa;
+    --accent-text: #1a8a81;
+    --surface: #ffffff;
+    --surface-alt: #f6f7f9;
+    --border: #e2e4e9;
+    --border-strong: #c8ccd6;
+    --text: #1a1b1e;
+    --text-secondary: #5a5f72;
+    --text-muted: #9097ab;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f7;
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  /* ── LAYOUT ── */
+  .shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 64px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .progress-bar-track {
+    width: 140px;
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.35s ease;
+    width: 11.11%;
+  }
+
+  .btn-export {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s;
+  }
+
+  .btn-export:hover { opacity: 0.88; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.25rem 0;
+    overflow-y: auto;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+  }
+
+  .sidebar-section {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    padding: 0 1.25rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 1.25rem;
+    cursor: pointer;
+    transition: background 0.12s;
+    border-left: 3px solid transparent;
+    font-size: 14px;
+    color: var(--text-secondary);
+    user-select: none;
+  }
+
+  .nav-item:hover { background: var(--surface-alt); color: var(--text); }
+
+  .nav-item.active {
+    background: var(--accent-light);
+    color: var(--accent-text);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .nav-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .nav-item.active .nav-num {
+    background: var(--accent);
+    color: white;
+  }
+
+  .nav-item.done .nav-num {
+    background: #22c55e;
+    color: white;
+  }
+
+  .nav-item.done { color: var(--text-secondary); }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 2rem 2.5rem 6rem;
+    max-width: 860px;
+  }
+
+  /* ── SLIDE ── */
+  .slide { display: none; animation: slideIn 0.25s ease; }
+  .slide.active { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-header {
+    margin-bottom: 2rem;
+  }
+
+  .slide-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .slide-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .slide-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  /* ── CARDS / FIELDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s;
+  }
+
+  .card:focus-within { border-color: var(--accent); }
+
+  .card-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .card-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+
+  textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    resize: none;
+    background: transparent;
+    min-height: 42px;
+    overflow: hidden;
+  }
+
+  textarea::placeholder { color: var(--text-muted); }
+
+  /* ── TAGS ── */
+  .tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 0.5rem;
+  }
+
+  .tag {
+    padding: 5px 13px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    transition: all 0.12s;
+    user-select: none;
+  }
+
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  .tag.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* ── GRID ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .tech-section-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  /* ── NAVIGATION FOOTER ── */
+  .nav-footer {
+    position: fixed;
+    bottom: 0;
+    left: 260px;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--surface-alt);
+    border-color: var(--border-strong);
+  }
+
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .nav-btn.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .nav-btn.primary:hover:not(:disabled) { opacity: 0.88; background: var(--accent); }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .dot.active {
+    background: var(--accent);
+    width: 22px;
+    border-radius: 99px;
+  }
+
+  /* ── PRINT HINT ── */
+  .export-hint {
+    background: var(--accent-light);
+    border: 1px solid #c5d3f7;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    color: var(--accent-text);
+    margin-bottom: 1.5rem;
+    display: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .nav-footer { left: 0; }
+    .main { padding: 1.25rem 1rem 6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-logo">
+      Presentazione Esame di Stato
+    </div>
+    <div class="topbar-right">
+      <div class="progress-bar-wrap">
+        <span id="progress-label">1 / 5</span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <button class="btn-export" onclick="exportHTML()">
+        ⬇ Scarica HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section">Sezioni</div>
+    <div class="nav-item active" onclick="goTo(0)">
+      <span class="nav-num">1</span> Introduzione personale
+    </div>
+    <div class="nav-item" onclick="goTo(1)">
+      <span class="nav-num">2</span> Percorso professionale
+    </div>
+    <div class="nav-item" onclick="goTo(2)">
+      <span class="nav-num">3</span> Progetto principale
+    </div>
+    <div class="nav-item" onclick="goTo(3)">
+      <span class="nav-num">4</span> Obiettivi futuri
+    </div>
+    <div class="nav-item" onclick="goTo(4)">
+      <span class="nav-num">5</span> Conclusione
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" id="slide-0">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Sezione 1 di 5</div>
+        <div class="slide-title">Introduzione personale</div>
+        <div class="slide-desc">Chi sono e perché ho scelto il corso serale</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Nome</div>
+        <textarea placeholder="Edoardo Baba" rows="1" oninput="autoResize(this)"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Perché ho scelto il corso serale?</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">Lavoro</button>
+        </div>
+        <textarea placeholder="Ho iniziato il corso serale per cercare dei lavoretti nel fratempo." rows="2" oninput="autoResize(this)" style="margin-top:0.75rem"></textarea>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" id="slide-1">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Sezione 2 di 5</div>
+        <div class="slide-title">Percorso professionale</div>
+        <div class="slide-desc">Le mie esperienze lavorative</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Esperienze lavorative</div>
+        <textarea placeholder="Ho lavorato come Bagnino e anche come Sistemista in Biblioteca." rows="3" oninput="autoResize(this)"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Competenze sviluppate</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">Competenze tecniche</button>
+          <button class="tag" onclick="toggleTag(this)">Competenze organizzative</button>
+          <button class="tag" onclick="toggleTag(this)">Competenze relazionali</button>
+        </div>
+        <textarea placeholder="Grazie a questi lavori ho sviluppato molto come organizzarmi con i compiti che dovevo fare." rows="3" oninput="autoResize(this)" style="margin-top:0.75rem"></textarea>
+      </div>
+
+            <div class="card">
+        <div class="card-label">Le mie soft skills principali</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">Problem solving</button>
+          <button class="tag" onclick="toggleTag(this)">Lavoro in team</button>
+          <button class="tag" onclick="toggleTag(this)">Gestione del tempo</button>
+          <button class="tag" onclick="toggleTag(this)">Autonomia</button>
+          <button class="tag" onclick="toggleTag(this)">Responsabilità</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Sezione 3 di 5</div>
+        <div class="slide-title">Progetto</div>
+        <div class="slide-desc">La mio Progetto</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-label">Nome del progetto</div>
+          <textarea placeholder="Questo è il Progetto" rows="1" oninput="autoResize(this)"></textarea>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-label">Obiettivo del progetto</div>
+          <textarea placeholder="Ci ho lavorato molto, nonostante la sua semplicità" rows="1" oninput="autoResize(this)"></textarea>
+        </div>
+      </div>
+      <div style="margin-bottom:1rem"></div>
+
+      <div class="card">
+        <div class="card-label">Descrizione estesa</div>
+        <textarea placeholder="Ho creato questa pagina per il progetto in modo che sia modificabile tranquillamente, anche per chi non è molto pratico con la programmazione. Ogni utente avrà una base dove può modificare le proprie informazioni a suo piacimento." rows="3" oninput="autoResize(this)"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Tecnologie utilizzate</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">Java</button>
+          <button class="tag" onclick="toggleTag(this)">HTML/CSS</button>
+          <button class="tag" onclick="toggleTag(this)">JavaScript</button>        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Funzionalità principali</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">Login / Autenticazione</button>
+          <button class="tag" onclick="toggleTag(this)">Interfaccia web</button>
+          <button class="tag" onclick="toggleTag(this)">Database relazionale</button>
+          <button class="tag" onclick="toggleTag(this)">Ricerca e filtri</button>
+        </div>
+        <textarea placeholder="Ho intezione di renderlo un sito effetivo con Login e anche un database dove puoi, registere e nel caso salvare la presentazione e vedere quelle delle altre persone." rows="2" oninput="autoResize(this)" style="margin-top:0.75rem"></textarea>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Sezione 4 di 5</div>
+        <div class="slide-title">Obiettivi futuri</div>
+        <div class="slide-desc">Dove voglio arrivare</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Scelte per il futuro</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">Lavoro nel settore IT</button>
+          <button class="tag" onclick="toggleTag(this)">Miglioramento competenze</button>
+          <button class="tag" onclick="toggleTag(this)">Portfolio personale</button>
+          <button class="tag" onclick="toggleTag(this)">Backend developer</button>
+          <button class="tag" onclick="toggleTag(this)">Altro</button>
+        </div>
+        <textarea placeholder="Non so ancora del tutto bene cosa vorrò fare dopo, ma sono pronto ad affrontare cosa ci sarà in seguito" rows="3" oninput="autoResize(this)" style="margin-top:0.75rem"></textarea>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Sezione 5 di 5</div>
+        <div class="slide-title">Conclusione</div>
+        <div class="slide-desc">La mia riflessione finale sul percorso</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Competenze acquisite nel corso</div>
+        <div class="grid-2" style="margin-top:0.5rem">
+          <div>
+            <div class="tech-section-label">Programmazione</div>
+            <div class="tag-group">
+              <button class="tag" onclick="toggleTag(this)">Java</button>
+              <button class="tag" onclick="toggleTag(this)">JavaScript</button>
+            </div>
+          </div>
+          <div>
+            <div class="tech-section-label">Database</div>
+            <div class="tag-group">
+              <button class="tag" onclick="toggleTag(this)">SQL</button>
+            </div>
+          </div>
+          <div>
+            <div class="tech-section-label">Web</div>
+            <div class="tag-group">
+              <button class="tag" onclick="toggleTag(this)">HTML</button>
+              <button class="tag" onclick="toggleTag(this)">CSS</button>
+            </div>
+          </div>
+          <div>
+            <div class="tech-section-label">Backend</div>
+            <div class="tag-group">
+              <button class="tag" onclick="toggleTag(this)">Spring Boot</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <div class="card">
+        <div class="card-label">Come sono cambiato</div>
+        <div class="tag-group">
+          <button class="tag" onclick="toggleTag(this)">Maggiore disciplina</button>
+          <button class="tag" onclick="toggleTag(this)">Apertura mentale</button>
+          <button class="tag" onclick="toggleTag(this)">Resilienza</button>
+        </div>
+        <textarea placeholder="Durante questi anni sono migliorato molto" rows="3" oninput="autoResize(this)" style="margin-top:0.75rem"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Riflessione finale sul percorso</div>
+        <textarea placeholder="Penso che questo percorso mi abbia portato avanti nonostante le difficoltà trovate nel tragitto" rows="3" oninput="autoResize(this)"></textarea>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- NAV FOOTER -->
+<div class="nav-footer">
+  <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>
+    ← Indietro
+  </button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn primary" id="nextBtn" onclick="changePage(1)">
+    Avanti →
+  </button>
+</div>
+
+<script>
+let current = 0;
+const total = 5;
+const slides = document.querySelectorAll('.slide');
+const navItems = document.querySelectorAll('.nav-item');
+const dotsEl = document.getElementById('dots');
+
+// Build dots
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Sezione ' + (i+1));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  navItems[current].classList.remove('active');
+  dotsEl.children[current].classList.remove('active');
+
+  current = Math.max(0, Math.min(total - 1, n));
+
+  slides[current].classList.add('active');
+  navItems[current].classList.add('active');
+  dotsEl.children[current].classList.add('active');
+
+  document.getElementById('prevBtn').disabled = current === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  if (current === total - 1) {
+    nextBtn.textContent = '✓ Fine';
+    nextBtn.disabled = true;
+  } else {
+    nextBtn.textContent = 'Avanti →';
+    nextBtn.disabled = false;
+  }
+
+  document.getElementById('progress-label').textContent = (current + 1) + ' / ' + total;
+  document.getElementById('progress-fill').style.width = ((current + 1) / total * 100) + '%';
+
+  // Scroll sidebar item into view
+  navItems[current].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Resize textareas
+  slides[current].querySelectorAll('textarea').forEach(t => {
+    t.style.height = 'auto';
+    t.style.height = t.scrollHeight + 'px';
+  });
+}
+
+function changePage(dir) { goTo(current + dir); }
+
+function toggleTag(btn) {
+  btn.classList.toggle('on');
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changePage(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changePage(-1);
+});
+
+// Export: download current HTML with all user data baked in
+function exportHTML() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'presentazione_esame.html';
+  a.click();
+}
+</script>
+</body>
+</html>
